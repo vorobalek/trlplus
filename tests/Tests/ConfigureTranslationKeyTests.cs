@@ -15,11 +15,11 @@ public class ConfigureTranslationKeyTests
             options.BuildTranslationKeyDelegate = (languageCode, text) => $"{languageCode}{delimiter}{text}";
         });
         const string inputText = "Static Class Invocation";
-        
-        
-        var translation = TR.L+inputText;
-        
-        
+
+
+        var translation = TR.L + inputText;
+
+
         Assert.AreEqual($"L{delimiter}Static Class Invocation", translation);
     }
 
@@ -35,10 +35,10 @@ public class ConfigureTranslationKeyTests
         const string inputText = "New Instance Invocation";
         var l = new L();
 
-        
-        var translation = l+inputText;
-        
-        
+
+        var translation = l + inputText;
+
+
         Assert.AreEqual($"L{delimiter}New Instance Invocation", translation);
     }
 
@@ -51,11 +51,11 @@ public class ConfigureTranslationKeyTests
         {
             options.BuildTranslationKeyDelegate = (languageCode, text) => $"{languageCode}{delimiter}{text}";
         });
-        
-        
-        var translation = TR.L+"Static Class Invocation";
-        
-        
+
+
+        var translation = TR.L + "Static Class Invocation";
+
+
         Assert.AreEqual($"L{delimiter}Static Class Invocation", translation);
     }
 
@@ -70,10 +70,10 @@ public class ConfigureTranslationKeyTests
         });
         var l = new L();
 
-        
-        var translation = l+"New Instance Invocation";
-        
-        
+
+        var translation = l + "New Instance Invocation";
+
+
         Assert.AreEqual($"L{delimiter}New Instance Invocation", translation);
     }
 }

@@ -16,11 +16,11 @@ public class ConfigureFormatDateTimeTests
         string expectedFormattedDateTime)
     {
         var dateTime = new DateTime(2022, 1, 2, 3, 4, 5);
-        
-        
+
+
         var formattedDateTime = TR.L + dateTime + format;
-        
-        
+
+
         Assert.AreEqual(expectedFormattedDateTime, formattedDateTime);
     }
 
@@ -36,11 +36,11 @@ public class ConfigureFormatDateTimeTests
     {
         var dateTime = new DateTime(2022, 1, 2, 3, 4, 5);
         var l = new L();
-        
-        
+
+
         var formattedDateTime = l + dateTime + format;
-        
-        
+
+
         Assert.AreEqual(expectedFormattedDateTime, formattedDateTime);
     }
 }

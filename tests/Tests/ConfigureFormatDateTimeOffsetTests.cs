@@ -24,11 +24,11 @@ public class ConfigureFormatDateTimeOffsetTests
         string expectedFormattedDateTimeOffset)
     {
         var dateTimeOffset = new DateTimeOffset(2022, 1, 2, 3, 4, 5, new TimeSpan(3, 30, 0));
-        
-        
+
+
         var formattedDateTimeOffset = TR.L + dateTimeOffset + format;
-        
-        
+
+
         Assert.AreEqual(expectedFormattedDateTimeOffset, formattedDateTimeOffset);
     }
 
@@ -52,11 +52,11 @@ public class ConfigureFormatDateTimeOffsetTests
     {
         var dateTimeOffset = new DateTimeOffset(2022, 1, 2, 3, 4, 5, new TimeSpan(3, 30, 0));
         var l = new L();
-        
-        
+
+
         var formattedDateTimeOffset = l + dateTimeOffset + format;
-        
-        
+
+
         Assert.AreEqual(expectedFormattedDateTimeOffset, formattedDateTimeOffset);
     }
 }

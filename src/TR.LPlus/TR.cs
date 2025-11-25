@@ -1,5 +1,6 @@
 namespace LPlus;
 
+// ReSharper disable once InconsistentNaming
 public static class TR
 {
     public static readonly L L = new();
