@@ -1,5 +1,6 @@
 namespace LPlus;
 
+// ReSharper disable once InconsistentNaming
 public sealed class TROptions
 {
     public DetermineLanguageCodeDelegate DetermineLanguageCodeDelegate { get; set; } = () => "L";

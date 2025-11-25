@@ -26,12 +26,12 @@ public class ConfigureTryGetTranslationTests
     [DataRow("Hola", "Hello")]
     [DataRow("Hello", "Привет")]
     public void ConfigureTryGetTranslation_FromVariable_StaticClassInvocation(
-        string inputText, 
+        string inputText,
         string expectedTranslation)
     {
-        var translation = TR.L+inputText;
-        
-        
+        var translation = TR.L + inputText;
+
+
         Assert.AreEqual(expectedTranslation, translation);
     }
 
@@ -40,13 +40,13 @@ public class ConfigureTryGetTranslationTests
     [DataRow("Hola", "Hello")]
     [DataRow("Hello", "Привет")]
     public void ConfigureTryGetTranslation_FromVariable_NewInstanceInvocation(
-        string inputText, 
+        string inputText,
         string expectedTranslation)
     {
         var l = new L();
-        var translation = l+inputText;
-        
-        
+        var translation = l + inputText;
+
+
         Assert.AreEqual(expectedTranslation, translation);
     }
 }

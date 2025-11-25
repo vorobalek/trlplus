@@ -17,10 +17,7 @@ public class ConfigureMissingTranslationKeyOutputTest
         var missingKeys = new List<string>();
         var expectedMissingKeys = new[]
         {
-            "en|ABCDEFG",
-            "en|en|ABCDEFG",
-            "en|en|en|ABCDEFG",
-            "en|qwerty",
+            "en|ABCDEFG", "en|en|ABCDEFG", "en|en|en|ABCDEFG", "en|qwerty"
         };
         TR.Configure(options =>
         {
@@ -28,13 +25,13 @@ public class ConfigureMissingTranslationKeyOutputTest
             options.BuildTranslationKeyDelegate = (languageCode, text) => $"{languageCode}|{text}";
             options.MissingTranslationKeyOutputDelegate = translationKey => missingKeys.Add(translationKey);
         });
-        
-        
-        var foo = TR.L+"ABCDEFG";
-        foo = TR.L+foo;
+
+
+        var foo = TR.L + "ABCDEFG";
+        foo = TR.L + foo;
         var l = new L();
-        foo = l+foo;
-        foo = l+"qwerty";
+        foo = l + foo;
+        foo = l + "qwerty";
 
 
         CollectionAssert.AreEquivalent(expectedMissingKeys, missingKeys);

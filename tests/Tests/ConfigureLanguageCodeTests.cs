@@ -15,11 +15,11 @@ public class ConfigureLanguageCodeTests
             options.DetermineLanguageCodeDelegate = () => languageCode;
         });
         const string inputText = "Static Class Invocation";
-        
-        
-        var translation = TR.L+inputText;
-        
-        
+
+
+        var translation = TR.L + inputText;
+
+
         Assert.AreEqual($"{languageCode}:Static Class Invocation", translation);
     }
 
@@ -35,10 +35,10 @@ public class ConfigureLanguageCodeTests
         const string inputText = "New Instance Invocation";
         var l = new L();
 
-        
-        var translation = l+inputText;
-        
-        
+
+        var translation = l + inputText;
+
+
         Assert.AreEqual($"{languageCode}:New Instance Invocation", translation);
     }
 
@@ -51,11 +51,11 @@ public class ConfigureLanguageCodeTests
         {
             options.DetermineLanguageCodeDelegate = () => languageCode;
         });
-        
-        
-        var translation = TR.L+"Static Class Invocation";
-        
-        
+
+
+        var translation = TR.L + "Static Class Invocation";
+
+
         Assert.AreEqual($"{languageCode}:Static Class Invocation", translation);
     }
 
@@ -70,10 +70,10 @@ public class ConfigureLanguageCodeTests
         });
         var l = new L();
 
-        
-        var translation = l+"New Instance Invocation";
-        
-        
+
+        var translation = l + "New Instance Invocation";
+
+
         Assert.AreEqual($"{languageCode}:New Instance Invocation", translation);
     }
 }

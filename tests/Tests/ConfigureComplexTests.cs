@@ -5,7 +5,7 @@ namespace Tests;
 [TestClass]
 public class ConfigureComplexTests
 {
-    private static Dictionary<string, string> _translations = new()
+    private static readonly Dictionary<string, string> Translations = new()
     {
         ["en:Static Class Invocation"] = "Static Class Invocation",
         ["en:Hola"] = "Hello",
@@ -19,19 +19,19 @@ public class ConfigureComplexTests
     [DataRow("L", "unavailable", "DEFAULT")]
     public void ConfigureTranslationKey_FromVariable_StaticClassInvocation(
         string languageCode,
-        string inputText, 
+        string inputText,
         string expectedTranslation)
     {
         TR.Configure(options =>
         {
             options.DetermineLanguageCodeDelegate = () => languageCode;
-            options.TryGetTranslationDelegate = key => _translations.GetValueOrDefault(key, "DEFAULT");
+            options.TryGetTranslationDelegate = key => Translations.GetValueOrDefault(key, "DEFAULT");
         });
-        
-        
-        var translation = TR.L+inputText;
-        
-        
+
+
+        var translation = TR.L + inputText;
+
+
         Assert.AreEqual(expectedTranslation, translation);
     }
 
@@ -42,20 +42,20 @@ public class ConfigureComplexTests
     [DataRow("L", "unavailable", "DEFAULT")]
     public void ConfigureTranslationKey_FromVariable_NewInstanceInvocation(
         string languageCode,
-        string inputText, 
+        string inputText,
         string expectedTranslation)
     {
         TR.Configure(options =>
         {
             options.DetermineLanguageCodeDelegate = () => languageCode;
-            options.TryGetTranslationDelegate = key => _translations.GetValueOrDefault(key, "DEFAULT");
+            options.TryGetTranslationDelegate = key => Translations.GetValueOrDefault(key, "DEFAULT");
         });
         var l = new L();
-        
-        
-        var translation = l+inputText;
-        
-        
+
+
+        var translation = l + inputText;
+
+
         Assert.AreEqual(expectedTranslation, translation);
     }
 }
